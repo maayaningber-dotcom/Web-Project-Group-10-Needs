@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Needs – משימות בשבילך</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="home.html" class="logo" aria-label="Needs – דף הבית">Needs<span>.</span></a>
+      <nav class="main-nav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html" aria-current="page"><span class="nav-icon" aria-hidden="true">🏠</span>בית</a></li>
+          <li><a href="post-need.html"><span class="nav-icon" aria-hidden="true">➕</span>פרסום צורך</a></li>
+          <li><a href="my-area.html"><span class="nav-icon" aria-hidden="true">📋</span>האזור שלי</a></li>
+          <li><a href="profile.html"><span class="nav-icon" aria-hidden="true">👤</span>פרופיל</a></li>
+        </ul>
+      </nav>
+      <div class="header-user">
+        <span>שלום, <strong data-user-first-name></strong></span>
+        <button type="button" class="btn-link" data-action="logout">יציאה</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container home-layout">
+      <!-- חלונית העדפות החיפוש (בטלפון: חלון נפתח) -->
+      <aside class="prefs-panel card" id="prefs-panel" aria-labelledby="prefs-title">
+        <div class="prefs-head">
+          <h2 id="prefs-title">העדפות חיפוש</h2>
+          <button type="button" class="close-prefs" id="close-prefs" aria-label="סגירת ההעדפות">✕</button>
+        </div>
+
+        <p class="notice" id="first-time-notice" hidden>
+          👋 ברוכים הבאים! ספרו לנו איפה, במה ומתי אתם יכולים לעזור, ונציג לכם משימות שמתאימות בדיוק לכם.
+        </p>
+
+        <form id="prefs-form" novalidate>
+          <div class="field">
+            <label for="pref-area">האזור שלי</label>
+            <select class="input" id="pref-area" name="area"></select>
+            <p class="field-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="pref-radius">רדיוס תנועה: <output id="radius-output" for="pref-radius">5</output> ק"מ</label>
+            <input type="range" id="pref-radius" name="radius" min="1" max="20" step="1" value="5" class="range">
+          </div>
+
+          <fieldset class="field">
+            <legend>תחומים שאני יודע/ת לעשות</legend>
+            <div class="chip-group" id="pref-skills"></div>
+            <p class="field-error"></p>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>ימים שבהם אני פנוי/ה</legend>
+            <div class="chip-group" id="pref-days"></div>
+            <p class="field-error"></p>
+          </fieldset>
+
+          <div class="field">
+            <span class="label" id="hours-label">בין השעות</span>
+            <div class="time-range" role="group" aria-labelledby="hours-label">
+              <input class="input" type="time" id="pref-from" name="from" value="09:00" aria-label="משעה">
+              <span aria-hidden="true">–</span>
+              <input class="input" type="time" id="pref-to" name="to" value="18:00" aria-label="עד שעה">
+            </div>
+            <p class="field-error"></p>
+          </div>
+
+          <button type="submit" class="btn btn-outline btn-block">שמירה ועדכון הפיד</button>
+        </form>
+      </aside>
+      <div class="prefs-overlay" id="prefs-overlay" hidden></div>
+
+      <!-- פיד המשימות -->
+      <section class="feed" aria-labelledby="feed-title">
+        <div class="feed-header">
+          <div>
+            <h1 id="feed-title">משימות בשבילך</h1>
+            <p class="feed-count" id="feed-count" aria-live="polite"></p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm prefs-toggle" id="open-prefs">⚙ העדפות</button>
+        </div>
+
+        <div class="card-stack" id="card-stack" aria-live="polite"></div>
+
+        <div class="decision-buttons" id="decision-buttons" hidden>
+          <button type="button" class="btn btn-secondary decision-btn" id="skip-btn">✕ דלג</button>
+          <button type="button" class="btn btn-success decision-btn" id="interested-btn">✓ מעוניין</button>
+        </div>
+        <p class="swipe-hint" id="swipe-hint" hidden>
+          אפשר גם להחליק את הכרטיס: ימינה = מעוניין, שמאלה = דלג
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Needs · Don't look, find</p>
+      <p>התשלום מתבצע ישירות בין הצדדים, מחוץ לאפליקציה.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/matching.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

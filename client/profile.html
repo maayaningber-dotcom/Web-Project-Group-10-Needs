@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Needs – פרופיל</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/profile.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="home.html" class="logo" aria-label="Needs – דף הבית">Needs<span>.</span></a>
+      <nav class="main-nav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html"><span class="nav-icon" aria-hidden="true">🏠</span>בית</a></li>
+          <li><a href="post-need.html"><span class="nav-icon" aria-hidden="true">➕</span>פרסום צורך</a></li>
+          <li><a href="my-area.html"><span class="nav-icon" aria-hidden="true">📋</span>האזור שלי</a></li>
+          <li><a href="profile.html" aria-current="page"><span class="nav-icon" aria-hidden="true">👤</span>פרופיל</a></li>
+        </ul>
+      </nav>
+      <div class="header-user">
+        <span>שלום, <strong data-user-first-name></strong></span>
+        <button type="button" class="btn-link" data-action="logout">יציאה</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container profile-layout">
+      <header class="page-header">
+        <h1>הפרופיל שלי</h1>
+        <p>כך יראו אותך מפרסמים שבוחרים נותן שירות.</p>
+      </header>
+
+      <!-- פרטים אישיים -->
+      <form id="profile-form" class="card profile-card" novalidate>
+        <div class="photo-row">
+          <div id="avatar-preview" class="avatar-preview"></div>
+          <div class="photo-actions">
+            <label for="photo-input" class="btn btn-outline btn-sm">העלאת תמונה</label>
+            <input type="file" id="photo-input" accept="image/png, image/jpeg, image/webp" class="visually-hidden">
+            <button type="button" class="btn-link" id="remove-photo" hidden>הסרת התמונה</button>
+            <p class="field-hint">JPG, PNG או WEBP, עד 1MB</p>
+            <p class="field-error" id="photo-error" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="profile-name">שם מלא</label>
+            <input class="input" type="text" id="profile-name" name="name" autocomplete="name">
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="profile-phone">טלפון נייד</label>
+            <input class="input" type="tel" id="profile-phone" name="phone" autocomplete="tel" dir="ltr">
+            <p class="field-error"></p>
+          </div>
+          <div class="field span-2">
+            <label for="profile-email">אימייל</label>
+            <input class="input" type="email" id="profile-email" name="email" autocomplete="email" dir="ltr">
+            <p class="field-error"></p>
+          </div>
+          <div class="field span-2">
+            <label for="profile-bio">קצת עליי <span class="optional">(לא חובה)</span></label>
+            <textarea class="input" id="profile-bio" name="bio" maxlength="200"
+              placeholder="לדוגמה: סטודנט לתואר שני, עם כלי עבודה ורכב קטן"></textarea>
+            <p class="field-hint char-counter"><span id="bio-count">0</span>/200 תווים</p>
+            <p class="field-error"></p>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">שמירה</button>
+      </form>
+
+      <!-- שינוי סיסמה -->
+      <form id="password-form" class="card profile-card" novalidate>
+        <h2>שינוי סיסמה</h2>
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="current-password">סיסמה נוכחית</label>
+            <input class="input" type="password" id="current-password" name="current" autocomplete="current-password" dir="ltr">
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="new-password">סיסמה חדשה</label>
+            <input class="input" type="password" id="new-password" name="next" autocomplete="new-password" dir="ltr">
+            <p class="field-error"></p>
+          </div>
+          <div class="field">
+            <label for="confirm-password">אימות סיסמה חדשה</label>
+            <input class="input" type="password" id="confirm-password" name="confirm" autocomplete="new-password" dir="ltr">
+            <p class="field-error"></p>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-outline">עדכון סיסמה</button>
+      </form>
+
+      <button type="button" class="btn btn-danger" data-action="logout">יציאה מהחשבון</button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Needs · Don't look, find</p>
+      <p>התשלום מתבצע ישירות בין הצדדים, מחוץ לאפליקציה.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

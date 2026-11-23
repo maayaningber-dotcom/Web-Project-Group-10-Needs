@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Needs – פרסום צורך</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/post-need.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="home.html" class="logo" aria-label="Needs – דף הבית">Needs<span>.</span></a>
+      <nav class="main-nav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html"><span class="nav-icon" aria-hidden="true">🏠</span>בית</a></li>
+          <li><a href="post-need.html" aria-current="page"><span class="nav-icon" aria-hidden="true">➕</span>פרסום צורך</a></li>
+          <li><a href="my-area.html"><span class="nav-icon" aria-hidden="true">📋</span>האזור שלי</a></li>
+          <li><a href="profile.html"><span class="nav-icon" aria-hidden="true">👤</span>פרופיל</a></li>
+        </ul>
+      </nav>
+      <div class="header-user">
+        <span>שלום, <strong data-user-first-name></strong></span>
+        <button type="button" class="btn-link" data-action="logout">יציאה</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <header class="page-header">
+        <h1 id="page-title">מה את/ה צריך/ה?</h1>
+        <p id="page-subtitle">טופס קצר אחד, והמשימה תגיע לאנשים באזור שיודעים לעשות אותה.</p>
+      </header>
+
+      <div class="post-layout">
+        <form id="need-form" class="card need-form" novalidate>
+          <p class="field-hint form-legend">שדות המסומנים ב-<span class="required-mark">*</span> הם שדות חובה</p>
+
+          <div class="form-grid">
+            <div class="field span-2">
+              <label for="need-title">כותרת <span class="required-mark">*</span></label>
+              <input class="input" type="text" id="need-title" name="title" maxlength="60" placeholder="לדוגמה: הרכבת ארון">
+              <p class="field-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="need-category">קטגוריה <span class="required-mark">*</span></label>
+              <select class="input" id="need-category" name="category"></select>
+              <p class="field-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="need-area">אזור <span class="required-mark">*</span></label>
+              <select class="input" id="need-area" name="area"></select>
+              <p class="field-error"></p>
+            </div>
+
+            <div class="field span-2">
+              <label for="need-description">תיאור <span class="required-mark">*</span></label>
+              <textarea class="input" id="need-description" name="description" maxlength="500"
+                placeholder="מה בדיוק צריך לעשות, מה יש ברשותך (כלים, חלקים)..."></textarea>
+              <p class="field-hint char-counter"><span id="desc-count">0</span>/500 תווים</p>
+              <p class="field-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="need-date">תאריך <span class="required-mark">*</span></label>
+              <input class="input" type="date" id="need-date" name="date">
+              <p class="field-error"></p>
+            </div>
+
+            <div class="field">
+              <span class="label" id="need-hours-label">משעה – עד שעה <span class="required-mark">*</span></span>
+              <div class="time-range" role="group" aria-labelledby="need-hours-label">
+                <input class="input" type="time" id="need-from" name="from" aria-label="משעה">
+                <span aria-hidden="true">–</span>
+                <input class="input" type="time" id="need-to" name="to" aria-label="עד שעה">
+              </div>
+              <p class="field-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="need-duration">משך משוער <span class="required-mark">*</span></label>
+              <select class="input" id="need-duration" name="duration"></select>
+              <p class="field-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="need-reward">תגמול מוצע (₪) <span class="required-mark">*</span></label>
+              <input class="input" type="text" inputmode="numeric" id="need-reward" name="reward" placeholder="200" dir="ltr">
+              <p class="field-warning" id="reward-warning" hidden></p>
+              <p class="field-error"></p>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submit-btn">פרסם צורך</button>
+            <a href="my-area.html" class="btn btn-secondary" id="cancel-edit" hidden>ביטול</a>
+          </div>
+        </form>
+
+        <!-- טווח מחיר מקובל – מתעדכן לפי הקטגוריה והאזור -->
+        <aside class="price-panel card" id="price-panel" aria-live="polite" aria-labelledby="price-title">
+          <h2 id="price-title">טווח מחיר מקובל</h2>
+          <div id="price-content">
+            <p class="price-placeholder">בחרו קטגוריה ואזור כדי לראות כמה משלמים בדרך כלל על משימות דומות.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Needs · Don't look, find</p>
+      <p>התשלום מתבצע ישירות בין הצדדים, מחוץ לאפליקציה.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/matching.js"></script>
+  <script src="js/post-need.js"></script>
+</body>
+</html>

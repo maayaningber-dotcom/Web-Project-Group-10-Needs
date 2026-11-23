@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Needs – האזור שלי</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Rubik:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/my-area.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="home.html" class="logo" aria-label="Needs – דף הבית">Needs<span>.</span></a>
+      <nav class="main-nav" aria-label="ניווט ראשי">
+        <ul>
+          <li><a href="home.html"><span class="nav-icon" aria-hidden="true">🏠</span>בית</a></li>
+          <li><a href="post-need.html"><span class="nav-icon" aria-hidden="true">➕</span>פרסום צורך</a></li>
+          <li><a href="my-area.html" aria-current="page"><span class="nav-icon" aria-hidden="true">📋</span>האזור שלי</a></li>
+          <li><a href="profile.html"><span class="nav-icon" aria-hidden="true">👤</span>פרופיל</a></li>
+        </ul>
+      </nav>
+      <div class="header-user">
+        <span>שלום, <strong data-user-first-name></strong></span>
+        <button type="button" class="btn-link" data-action="logout">יציאה</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <header class="page-header">
+        <h1>האזור שלי</h1>
+        <p>כל המשימות שלך במקום אחד – אלה שפרסמת ואלה שהבעת בהן עניין.</p>
+      </header>
+
+      <div class="area-tabs" role="tablist" aria-label="סוג משימות">
+        <button type="button" class="area-tab" role="tab" id="tab-needs" aria-controls="panel-needs" aria-selected="true">
+          הצרכים שלי <span class="tab-count" id="count-needs"></span>
+        </button>
+        <button type="button" class="area-tab" role="tab" id="tab-interested" aria-controls="panel-interested" aria-selected="false">
+          משימות שהבעתי בהן עניין <span class="tab-count" id="count-interested"></span>
+        </button>
+      </div>
+
+      <section id="panel-needs" role="tabpanel" aria-labelledby="tab-needs">
+        <div class="item-list" id="needs-list"></div>
+      </section>
+
+      <section id="panel-interested" role="tabpanel" aria-labelledby="tab-interested" hidden>
+        <div class="item-list" id="interested-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Needs · Don't look, find</p>
+      <p>התשלום מתבצע ישירות בין הצדדים, מחוץ לאפליקציה.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/matching.js"></script>
+  <script src="js/my-area.js"></script>
+</body>
+</html>

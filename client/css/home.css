@@ -1,0 +1,154 @@
+/* =========================================================
+   home.css – דף הבית: העדפות חיפוש וכרטיס משימה
+   ========================================================= */
+
+.home-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ---------- חלונית העדפות ---------- */
+.prefs-panel {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  background: var(--white);
+  border-style: dashed;
+  border-color: #F3C7AE;
+}
+.prefs-head { display: flex; justify-content: space-between; align-items: center; }
+.close-prefs { display: none; }
+
+.range { width: 100%; accent-color: var(--orange); height: 28px; cursor: pointer; }
+#radius-output { color: var(--orange); font-family: var(--font-heading); }
+
+.time-range { display: flex; align-items: center; gap: 8px; }
+.time-range .input { direction: ltr; text-align: center; }
+
+.prefs-overlay { display: none; }
+
+/* ---------- פיד ---------- */
+.feed { max-width: 560px; width: 100%; margin: 0 auto; }
+.feed-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.feed-header h1 { margin: 0; }
+.feed-count { margin: 2px 0 0; color: var(--muted); font-weight: 500; }
+.prefs-toggle { display: none; }
+
+/* ערימת כרטיסים: כשיש עוד משימות מציירים "כרטיס" מאחור */
+.card-stack { position: relative; min-height: 360px; }
+.card-stack.has-more::before {
+  content: '';
+  position: absolute;
+  inset: 14px 14px -10px;
+  background: var(--orange-soft);
+  border: 1px solid #F3C7AE;
+  border-radius: var(--radius);
+  z-index: 0;
+}
+
+/* ---------- כרטיס משימה ---------- */
+.task-card {
+  position: relative;
+  z-index: 1;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 24px;
+  touch-action: pan-y; /* גלילה למעלה/למטה רגילה, גרירה הצידה = סוויפ */
+  user-select: none;
+  cursor: grab;
+  animation: card-in 0.3s ease;
+}
+
+/* הכרטיס יוצא מהמסך אחרי החלטה */
+.task-card.out-right,
+.task-card.out-left { transition: transform 0.3s ease, opacity 0.3s ease; opacity: 0; }
+.task-card.out-right { transform: translateX(120%) rotate(15deg) !important; }
+.task-card.out-left { transform: translateX(-120%) rotate(-15deg) !important; }
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+.task-card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; }
+.match-score { font-size: 0.95rem; padding: 5px 14px; }
+.task-title { font-size: 1.5rem; margin-bottom: 12px; }
+
+.task-meta { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; color: var(--text); }
+.task-reward { font-family: var(--font-heading); font-size: 1.35rem; font-weight: 700; color: var(--orange-dark); }
+
+.reasons { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
+.task-details {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  animation: fade-down 0.2s ease;
+}
+.task-details p { margin: 0 0 6px; }
+.task-owner { color: var(--muted); font-size: 0.88rem; }
+@keyframes fade-down { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- כפתורי החלטה ---------- */
+.decision-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 26px;
+}
+.decision-btn { min-height: 56px; font-size: 1.1rem; }
+.swipe-hint { text-align: center; color: var(--muted); font-size: 0.85rem; margin: 12px 0 0; }
+
+/* ---------- מסך ריק ---------- */
+.empty-state {
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--white);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+.empty-state p { color: var(--muted); }
+.empty-actions { display: flex; flex-direction: column; gap: 10px; align-items: center; margin-top: 16px; }
+
+/* ---------- טאבלט וטלפון ---------- */
+@media (max-width: 900px) {
+  .home-layout { grid-template-columns: 1fr; }
+  .prefs-toggle { display: inline-flex; }
+
+  /* ההעדפות הופכות לחלון שנפתח מהצד */
+  .prefs-panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: min(360px, 92vw);
+    z-index: 100;
+    border-radius: 0;
+    border: none;
+    overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+  .prefs-panel.is-open { transform: none; }
+  .close-prefs {
+    display: block;
+    background: var(--gray);
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+  }
+  .prefs-overlay { display: block; position: fixed; inset: 0; z-index: 90; background: rgba(18, 71, 94, 0.4); }
+  .prefs-overlay[hidden] { display: none; }
+}
+
+@media (max-width: 768px) {
+  .task-card { padding: 18px; }
+  .task-title { font-size: 1.3rem; }
+  .decision-buttons { margin-top: 20px; }
+}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Needs – חלק ב' – דוח הגשה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Heebo', sans-serif; color: #2B2B2B; line-height: 1.65; max-width: 820px; margin: 32px auto; padding: 0 24px; font-size: 15px; }
+  h1, h2, h3 { font-family: 'Rubik', sans-serif; color: #12475E; }
+  h1 { font-size: 28px; margin-bottom: 0; }
+  h2 { border-bottom: 3px solid #E8743B; padding-bottom: 4px; margin-top: 30px; font-size: 20px; }
+  h3 { font-size: 16px; margin: 18px 0 6px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  th, td { border: 1px solid #E2DED9; padding: 8px 10px; vertical-align: top; text-align: right; }
+  th { background: #12475E; color: #fff; }
+  td:first-child { background: #FDEEE6; font-weight: 600; width: 22%; }
+  code { background: #F3F1EE; padding: 1px 5px; border-radius: 4px; font-size: 13px; }
+  pre { background: #F3F1EE; padding: 10px 14px; border-radius: 8px; direction: ltr; text-align: left; font-size: 13px; overflow-x: auto; }
+  .todo { background: #FFF4E0; border-right: 4px solid #E8A13B; padding: 8px 12px; border-radius: 6px; }
+  .sub { color: #6B6F73; margin-top: 4px; }
+  @media print { body { margin: 0; } table, pre { break-inside: avoid; } .todo { display: none; } }
+</style>
+</head>
+<body>
+
+<h1>Needs – פרויקט הקורס, חלק ב': צד לקוח</h1>
+<p class="sub">בניית מערכות מבוססות WEB · מעיין אינגבר, רועי צוברי, סהר אמסלם</p>
+
+<p class="todo">טיוטה: את הקטעים הצהובים צריך להשלים או לנסח במילים שלכם. הם לא מודפסים ל-PDF.</p>
+
+<h2>1. הוראות הפעלה</h2>
+<ol>
+  <li>מחלצים את קובץ ה-ZIP ופותחים את <code>needs/index.html</code> בדפדפן (Chrome / Edge). לא צריך התקנה או שרת. אפשר גם דרך Live Server ב-VS Code.</li>
+  <li>כדי להיכנס מהר אפשר ללחוץ על "מלא פרטי דמו" בדף ההתחברות (משתמש הדמו "יואב"), או להירשם כמשתמש חדש.</li>
+  <li>אין עדיין שרת, ולכן הנתונים נשמרים ב-localStorage של הדפדפן. כדי לחזור לנתוני ההתחלה מוחקים את נתוני האתר בדפדפן (F12 ← Application ← Local Storage ← Clear).</li>
+</ol>
+
+<h3>מבנה הפרויקט</h3>
+<pre>needs/
+├── index.html        התחברות / הרשמה (דף נחיתה)
+├── home.html         דף הבית – גילוי משימות (השירות המרכזי)
+├── post-need.html    פרסום צורך (וגם עריכה)
+├── my-area.html      האזור שלי
+├── profile.html      פרופיל
+├── css/   base.css – עיצוב משותף, ועוד קובץ לכל עמוד
+├── js/    data.js      נתוני דמה ושמירה ב-localStorage (במקום שרת)
+│          common.js    פונקציות משותפות: התחברות, ולידציות, הודעות
+│          matching.js  חישוב ההתאמה וטווח המחיר
+│          login.js / home.js / post-need.js / my-area.js / profile.js
+└── assets/favicon.svg</pre>
+
+<h3>אינטראקציות JavaScript</h3>
+<ul>
+  <li><b>דף הבית:</b> שמירת העדפות חיפוש וסינון המשימות לפיהן. אחרי "מעוניין" או "דלג" הכרטיס מתחלף בכרטיס הבא, וזה עובד גם בהחלקה. כשאין משימות מוצגת הודעה עם הצעה להגדיל את הרדיוס.</li>
+  <li><b>פרסום צורך:</b> טווח המחיר המקובל מתעדכן לפי הקטגוריה והאזור, ומוצגת אזהרה כשהתגמול נמוך.</li>
+  <li><b>האזור שלי:</b> לשוניות, פתיחת רשימת המתעניינים, בחירת נותן שירות שאחריה הטלפון נחשף, ביטול משימה וסימון "הושלמה".</li>
+</ul>
+
+<h2>2. בדיקות</h2>
+<table>
+  <tr><th>תרחיש</th><th>מה נבדק</th><th>התנהגות מצופה</th><th>תוצאה בפועל</th></tr>
+  <tr>
+    <td>1. פעולה תקינה – פרסום צורך</td>
+    <td>מילאנו את כל השדות בערכים תקינים (הרכבת רהיטים, תאריך בעוד 3 ימים, 10:00–13:00, כ-2 שעות, 100 ₪) ולחצנו "פרסם צורך".</td>
+    <td>מוצגת הודעת הצלחה, עוברים ל"האזור שלי", והמשימה מופיעה ראשונה בסטטוס "פתוחה".</td>
+    <td>עבר. המשימה הופיעה ראשונה עם מסגרת כתומה. גם הופיעה אזהרה שהתגמול נמוך מהמקובל, אבל הפרסום לא נחסם, כמו שרצינו.</td>
+  </tr>
+  <tr>
+    <td>2. קלט שגוי – הרשמה</td>
+    <td>הרשמה עם שם של מילה אחת, אימייל בלי סיומת (dana@gmail), טלפון קצר (0421234) וסיסמה בלי ספרות.</td>
+    <td>החשבון לא נוצר, וליד כל שדה מוצגת הודעה שמסבירה מה לא תקין.</td>
+    <td>עבר. הוצגו ארבע הודעות שגיאה, כל אחת ליד השדה שלה.</td>
+  </tr>
+  <tr>
+    <td>3. מקרה קצה – הפיד מתרוקן</td>
+    <td>משתמש הדמו עבר על כל המשימות שהתאימו לו.</td>
+    <td>מוצגת ההודעה "אין כרגע משימות מתאימות" עם הצעה להרחיב את החיפוש, ומשימות שכבר סימנו לא מוצגות שוב.</td>
+    <td>עבר אחרי תיקון. לחיצה על "הגדלת הרדיוס ל-10 ק"מ" הוסיפה משימה בעומר.<br>
+      <b>תקלה שמצאנו ותיקנו:</b> בטלפון חלונית ההעדפות סגורה, ולכן כשנשמרו העדפות לא תקינות לא ראו את השגיאות. עכשיו החלונית נפתחת כשיש שגיאה.<br>
+      <b>תקלה נוספת:</b> בכרטיס המשימה השעות הוצגו הפוך (11:00–09:00) בגלל הכיוון מימין לשמאל. תיקנו את זה עם <code>dir="ltr"</code> על השעות.</td>
+  </tr>
+</table>
+<p><b>תקלה שנשארה:</b> הסיסמאות נשמרות כמו שהן ב-localStorage. בחלק ג' הן יישמרו בשרת בצורה מוצפנת. בנוסף, הנתונים קיימים רק בדפדפן שבו פותחים את האתר.</p>
+
+<h2>3. הסבר על רכיב JavaScript – <code>getMatchingTasks</code></h2>
+<p>הפונקציה נמצאת בקובץ <code>js/matching.js</code>.</p>
+<pre>function getMatchingTasks(userId, prefs) {
+  const db = getDb();
+  const today = toISODate(new Date());
+  const decidedTaskIds = db.decisions
+    .filter(d => d.userId === userId)
+    .map(d => d.taskId);
+
+  const matching = db.tasks.filter(task =>
+    task.status === 'open' &&
+    task.ownerId !== userId &&
+    !decidedTaskIds.includes(task.id) &&
+    task.date >= today &&
+    prefs.skills.includes(task.category) &&
+    isAvailableFor(task, prefs) &&
+    getDistanceKm(prefs.area, task.area) &lt;= prefs.radius
+  );
+
+  const withScores = matching.map(task => {
+    const result = calculateMatchScore(task, prefs);
+    return { task, score: result.score, distance: result.distance, reasons: result.reasons };
+  });
+  withScores.sort((a, b) => b.score - a.score);
+  return withScores;
+}</pre>
+<table>
+  <tr><td>א. תפקיד</td><td>הפונקציה בונה את הפיד האישי שמוצג בדף הבית. היא בוחרת את המשימות שמתאימות למשתמש ומסדרת אותן מהמתאימה ביותר.</td></tr>
+  <tr><td>ב. נתונים</td><td>היא מקבלת את מזהה המשתמש ואת העדפות החיפוש שלו (אזור, רדיוס, תחומים, ימים ושעות), וקוראת את כל המשימות ואת ההחלטות ששמורות ב-localStorage. קודם היא משאירה רק משימות פתוחות ועתידיות, שאינן של המשתמש, שהוא עוד לא סימן, בתחום שבחר, בזמן שהוא פנוי ובתוך הרדיוס. אחר כך היא מחשבת לכל משימה ציון התאמה עם <code>calculateMatchScore</code>: עד 30 נקודות על קרבה ועד 19 נקודות על תגמול ביחס לממוצע. בסוף היא ממיינת מהציון הגבוה לנמוך.</td></tr>
+  <tr><td>ג. השפעה על הממשק</td><td>ב-<code>home.js</code> התוצאה נשמרת במשתנה <code>feedTasks</code>, והמשימה הראשונה מוצגת ככרטיס. הציון מוצג בתגית "% התאמה", הסיבות מוצגות כתגיות ירוקות, ו"נשארו N משימות" מחושב מאורך הרשימה. כששומרים העדפות חדשות הפונקציה רצה שוב, והפיד מתעדכן.</td></tr>
+  <tr><td>ד. כשהקלט לא כצפוי</td><td>אם למשתמש אין העדפות (<code>prefs</code> ריק), השורה <code>prefs.skills</code> תיכשל. לכן בדף הבית לא קוראים לפונקציה לפני שהמשתמש שומר העדפות, והטופס לא נשמר בלי אזור, תחום ויום. אם כל המשימות מסוננות, חוזרת רשימה ריקה ומוצגת ההודעה "אין כרגע משימות מתאימות". אם בקטגוריה אין מספיק משימות קודמות לחישוב ממוצע, <code>getPriceRange</code> משתמש בטווח קבוע של הקטגוריה.</td></tr>
+</table>
+
+<h2>4. שימוש ב-AI</h2>
+<p class="todo">כתבו כאן במילים שלכם באיזה כלי השתמשתם ולמה. אחר כך תארו מקרה אחד אמיתי שבו AI עזר לכם, ומה עשיתם כדי לוודא שהפתרון מתאים לאפליקציה.</p>
+
+<h2>5. שינויים ביחס לאפיון</h2>
+<ul>
+  <li>עדיין אין שרת, ולכן כל מה שבאפיון "נשלח לשרת" נשמר ב-localStorage (<code>data.js</code>), וחישוב ההתאמה רץ בדפדפן (<code>matching.js</code>). בחלק ג' נעביר אותו לשרת.</li>
+  <li>המרחק בין אזורים מחושב לפי קואורדינטות משוערות שנתנו לכל שכונה, ולא לפי מיקום אמיתי.</li>
+  <li>טווח המחיר המקובל מחושב כ-20% מתחת ומעל ממוצע התגמול במשימות דומות.</li>
+  <li>עריכת צורך נעשית באותו טופס של פרסום צורך.</li>
+</ul>
+
+</body>
+</html>

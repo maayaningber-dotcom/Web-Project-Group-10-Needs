@@ -1,0 +1,60 @@
+/* =========================================================
+   post-need.css – פרסום צורך
+   ========================================================= */
+
+.post-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 28px;
+  align-items: start;
+}
+
+.form-legend { margin: 0 0 16px; }
+.time-range { display: flex; align-items: center; gap: 8px; }
+.time-range .input { direction: ltr; text-align: center; }
+.char-counter { text-align: left; }
+.char-counter.is-near-limit { color: var(--orange-dark); font-weight: 600; }
+
+/* אזהרה רכה (לא חוסמת) על תגמול נמוך */
+.field-warning {
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: #FFF4E0;
+  color: #8A5A00;
+  font-size: 0.875rem;
+}
+
+.form-actions { display: flex; gap: 12px; margin-top: 8px; }
+.form-actions .btn-primary { min-width: 200px; }
+
+/* ---------- חלונית טווח מחיר ---------- */
+.price-panel {
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+  background: var(--orange-soft);
+  border: 1px dashed #F3C7AE;
+  box-shadow: none;
+}
+.price-placeholder { color: var(--muted); margin: 0; }
+.price-context { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.price-range {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--blue);
+  margin: 4px 0 6px;
+}
+.price-basis { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+/* ---------- טלפון ---------- */
+@media (max-width: 900px) {
+  .post-layout { grid-template-columns: 1fr; }
+  /* באפיון: בטלפון טווח המחיר מוצג מעל כפתור הפרסום,
+     לכן החלונית עוברת לפני הטופס בסדר התצוגה רק כשהיא מלאה */
+  .price-panel { position: static; order: -1; }
+}
+@media (max-width: 768px) {
+  .form-actions { flex-direction: column; }
+  .form-actions .btn { width: 100%; }
+}

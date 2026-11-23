@@ -1,0 +1,124 @@
+/* =========================================================
+   my-area.css – האזור שלי
+   ========================================================= */
+
+/* ---------- לשוניות ---------- */
+.area-tabs { display: flex; gap: 8px; border-bottom: 2px solid var(--gray); margin-bottom: 20px; }
+.area-tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 10px 14px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.area-tab[aria-selected="true"] { color: var(--blue); border-bottom-color: var(--orange); }
+.tab-count {
+  display: inline-block;
+  min-width: 24px;
+  padding: 0 6px;
+  margin-inline-start: 4px;
+  border-radius: 99px;
+  background: var(--gray);
+  font-size: 0.8rem;
+  text-align: center;
+}
+.area-tab[aria-selected="true"] .tab-count { background: var(--orange-soft); color: var(--orange-dark); }
+
+/* ---------- פריט ברשימה ---------- */
+.item-list { display: grid; gap: 14px; }
+.item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 22px;
+  animation: item-in 0.25s ease both;
+}
+@keyframes item-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* משימה שפורסמה הרגע – הדגשה כתומה */
+.item.is-new { border: 2px solid var(--orange); }
+.item.is-chosen { border: 2px solid var(--green); }
+
+.item-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.item-title { font-size: 1.12rem; margin: 0 0 2px; }
+.item-meta { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.item-meta strong { color: var(--orange-dark); }
+
+.item-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+.spacer { flex: 1; }
+
+.applicants-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--orange-soft);
+  border: none;
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-weight: 600;
+  color: var(--orange-dark);
+  cursor: pointer;
+}
+.applicants-toggle:disabled { background: var(--gray); color: var(--muted); cursor: default; }
+
+/* ---------- רשימת מתעניינים ---------- */
+.applicants { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; animation: item-in 0.2s ease; }
+.applicant {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+.applicant-info { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.applicant-info span { color: var(--muted); font-size: 0.86rem; }
+
+/* ---------- פרטי קשר אחרי בחירה ---------- */
+.assigned-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--blue-soft);
+}
+.assigned-box.chosen { background: var(--green-soft); }
+.assigned-box a { font-weight: 600; }
+
+/* ---------- מצב ריק ---------- */
+.empty-list {
+  text-align: center;
+  padding: 36px 20px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.empty-list p { color: var(--muted); }
+
+/* ---------- טלפון: כל משימה ככרטיס, הפעולות מתחת ---------- */
+@media (max-width: 768px) {
+  .area-tabs { gap: 0; }
+  .area-tab { flex: 1; font-size: 0.92rem; padding: 10px 6px; }
+  .item { padding: 16px; }
+  .item-main { flex-direction: column-reverse; gap: 6px; }
+  .item-actions .spacer { display: none; }
+  .applicant { flex-wrap: wrap; }
+  .applicant .btn { flex-basis: 100%; }
+}
