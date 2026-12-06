@@ -6,6 +6,7 @@ const SWIPE_DISTANCE = 100; // כמה פיקסלים צריך לגרור כדי 
 
 let currentUser = null;
 let feedTasks = []; // המשימות שנשארו בפיד, ממוינות לפי התאמה
+let isDeciding = false; // true בזמן אנימציית היציאה של הכרטיס – חוסם החלטה נוספת
 
 document.addEventListener('DOMContentLoaded', () => {
   currentUser = requireLogin();
@@ -260,7 +261,10 @@ function expandRadius(newRadius) {
    ========================================================= */
 
 function decide(decision) {
-  if (feedTasks.length === 0) return;
+  // בזמן האנימציה feedTasks[0] כבר מצביע על המשימה הבאה,
+  // ולכן לחיצה נוספת הייתה נשמרת על משימה שהמשתמש עוד לא ראה
+  if (isDeciding || feedTasks.length === 0) return;
+  isDeciding = true;
 
   const task = feedTasks[0].task;
   saveDecision(currentUser.id, task.id, decision); // "שליחה לשרת"
@@ -270,7 +274,10 @@ function decide(decision) {
   const card = document.querySelector('.task-card');
   card.classList.add(decision === 'interested' ? 'out-right' : 'out-left');
   feedTasks.shift(); // מוציאים את המשימה מהרשימה
-  setTimeout(showCurrentTask, 300);
+  setTimeout(() => {
+    isDeciding = false;
+    showCurrentTask();
+  }, 300);
 }
 
 /* ---------- החלקה (סוויפ) בטלפון ובעכבר ---------- */
